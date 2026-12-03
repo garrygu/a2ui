@@ -71,6 +71,24 @@
   `{componentId, path}` list template
   ([#4357](https://github.com/a2ui-project/a2ui/issues/4357),
   [#4358](https://github.com/a2ui-project/a2ui/pull/4358)).
+- Add stateless async-first `TransformerPipeline`, `TransformerStage`,
+  `MessageTransformer`, `CatalogMessageTransformer`, `AsyncResponseStream`
+  (`feed` / `close`), and optional `catalog_id` scoping on
+  `ComponentPruningTransformer` / `FunctionPruningTransformer`. Integrate
+  `transformers` / `transformer_factory` (`TransformerFactory`) into
+  `A2uiGenerator` and `A2uiRequestProcessor` (`inference_catalogs`, `pipeline`,
+  two-stage `process_response` and `create_stream`, and
+  `assume_unknown_surfaces` for stateless updates), making `MacroExpander` plug
+  cleanly into multi-catalog agents with stateless sharing, transactional
+  multi-turn state, and macro-safe Express/Direct JSON streaming. Synchronous
+  `parse_response` / `open_stream` are now deprecated in favor of
+  `process_response` / `create_stream` and raise `RuntimeError` when a
+  non-empty processor pipeline is configured (pass catalog-only transformers to
+  `CatalogConfig` for synchronous use). `CatalogConfig` now raises `TypeError`
+  for message transformers such as `MacroExpander` and for objects that are not
+  a `CatalogTransformer`
+  ([#2865](https://github.com/a2ui-project/a2ui/issues/2865),
+  [#4533](https://github.com/a2ui-project/a2ui/pull/4533)).
 - Fix `MacroExpander` v1.0 runtime bugs: preserve explicitly set `None`
   envelope fields (e.g. `CreateSurface(..., catalogId=None)` and `None`
   sentinel fields) during message lowering via `to_message_dicts`, fix

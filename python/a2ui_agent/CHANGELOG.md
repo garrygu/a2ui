@@ -1,12 +1,18 @@
 ## Unreleased
 
-- Added the unified `a2ui.agent` public facade package
-  ([#4549](https://github.com/a2ui-project/a2ui/pull/4549)).
-- `ExpressPromptGenerator` now documents component property descriptions shared
-  by a strict majority of a catalog's components once in a
-  `Common Component Properties` section while keeping full positional component
-  signatures and preserving per-component description overrides
-  ([#3403](https://github.com/a2ui-project/a2ui/issues/3403), [#4421](https://github.com/a2ui-project/a2ui/pull/4421)).
+- **BREAKING CHANGE**: Enforce stricter builder ID collision checks, schema
+  types, and `ComponentTree` round-trip semantics: `flatten_component_tree`
+  rejects duplicate explicit sibling IDs and collisions with `reserved_ids` /
+  `ComponentRef` IDs (`A2uiValidationError`), `ComponentTree.root` is now
+  `ComponentBuilderNode | None = None`, `ComponentTree.flatten()` preserves
+  explicit child IDs verbatim (`preserve_ids=True`), and generated basic
+  catalog builders remove `FunctionCall` from `Icon.name`, enforce strict
+  `Dynamic*` primitives, constrain `Slider.steps` (`int >= 1`), `Length.min`/
+  `max` (`int`), and `Tabs.tabs` (`min_length=1`), and type
+  `DateTimeInput.min`/`max` as `DynamicString`. Recommended migration: give
+  distinct explicit IDs to sibling builder nodes, guard `tree.root is not None`
+  when inspecting `ComponentTree`, and pass schema-matching types to basic
+  catalog builders.
 - **BREAKING CHANGE**: (v1_0) `RendererState.check_topology` and
   `validate_payload` on created surfaces (and therefore `Parser.parse_response`
   and `ResponseStream`) reject v1.0 `{"@call": "@index"}` function calls on
@@ -17,6 +23,22 @@
   `{componentId, path}` list template
   ([#4357](https://github.com/a2ui-project/a2ui/issues/4357),
   [#4358](https://github.com/a2ui-project/a2ui/pull/4358)).
+- Added the unified `a2ui.agent` public facade package
+  ([#4549](https://github.com/a2ui-project/a2ui/pull/4549)).
+- `ExpressPromptGenerator` now documents component property descriptions shared
+  by a strict majority of a catalog's components once in a
+  `Common Component Properties` section while keeping full positional component
+  signatures and preserving per-component description overrides
+  ([#3403](https://github.com/a2ui-project/a2ui/issues/3403), [#4421](https://github.com/a2ui-project/a2ui/pull/4421)).
+- Fix builder ID collisions and CLI schema parity: scope multi-root sequences
+  with `root_id=None` inside a shared flattening context avoiding reserved and
+  referenced IDs (including `ComponentRef` IDs nested anywhere in the tree),
+  accept `reserved_ids` and `preserve_ids` on `flatten_component_tree`
+  (`preserve_ids` and `external_ids` on `IdAllocator`, and `reserved_ids`
+  passed by `MacroExpander`), add
+  `dangling_components` and `catalog_id` to `ComponentTree`, preserve required
+  nullable `None` values as JSON `null`, emit `CATALOG_ID`,
+  `CATALOG_COMPONENTS`, and complete `__all__` exports in generated catalogs.
 - Added `RendererState.commit(payload)` for atomic apply + topology validation
   and `RendererState.surface_catalogs` for reading tracked surface default
   catalogs, and updated `validate_payload` to preserve

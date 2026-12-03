@@ -1,5 +1,13 @@
 ## Unreleased
 
+- Update `parse_content_to_parts` to accept `A2uiRequestProcessor` alongside
+  `Parser` (deprecated for processors; raises `RuntimeError` when a non-empty
+  processor pipeline is configured), add `process_content_to_parts` for async
+  pipelines and macros, update `stream_response_to_parts` to accept
+  `AsyncResponseStream` from `A2uiRequestProcessor.create_stream()`, and require
+  `a2ui-agent-sdk>0.13.0`
+  ([#4535](https://github.com/a2ui-project/a2ui/pull/4535)).
+
 ## 0.5.0 (2026-12-02)
 
 - Add `a2a-sdk` 1.x support alongside 0.3 (`a2a-sdk>=0.3.0,<2`). Add

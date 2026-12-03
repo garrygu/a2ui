@@ -17,6 +17,11 @@
   `{componentId, path}` list template
   ([#4357](https://github.com/a2ui-project/a2ui/issues/4357),
   [#4358](https://github.com/a2ui-project/a2ui/pull/4358)).
+- Fix `checks` and `accessibility` macro parameters across `ExpressFormat`,
+  `DirectJsonFormat`, and `MacroExpander` so declared `accessibility` and
+  required or optional `checks: Sequence[CheckRule]` parameters (including
+  Express `?check(...)` and v1.0 `@checks`) bind cleanly instead of colliding
+  with v1.0 envelope mixins.
 - Added `RendererState.commit(payload)` for atomic apply + topology validation
   and `RendererState.surface_catalogs` for reading tracked surface default
   catalogs, and updated `validate_payload` to preserve
